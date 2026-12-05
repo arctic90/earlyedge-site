@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crypto Market Terminal: Sentiment &amp; Funding | earlyedge</title>
+<meta name="description" content="Crypto market terminal: live market state, earlyedge sentiment heat vs BTC, Fear &amp; Greed, funding, liquidations and ETF flows, updated about every 5 min.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://earlyedge.cc/">
+<link rel="icon" href="/static/img/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta name="theme-color" content="#07090d">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://earlyedge.cc/">
+<meta property="og:site_name" content="earlyedge">
+<meta property="og:title" content="earlyedge — crypto market terminal">
+<meta property="og:description" content="Market state, sentiment heat vs BTC, Fear &amp; Greed, funding, liquidations and ETF flows in one view. Updated about every 5 minutes.">
+<meta property="og:image" content="https://earlyedge.cc/static/og/earlyedge-og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="earlyedge crypto market terminal: sentiment heat gauge and market state">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="earlyedge — crypto market terminal">
+<meta name="twitter:description" content="Market state, sentiment heat vs BTC, Fear &amp; Greed, funding, liquidations and ETF flows in one view. Updated about every 5 minutes.">
+<meta name="twitter:image" content="https://earlyedge.cc/static/og/earlyedge-og-1200x630.png">
+<meta name="twitter:image:alt" content="earlyedge crypto market terminal: sentiment heat gauge and market state">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://earlyedge.cc/#website",
+   "url": "https://earlyedge.cc/",
+   "name": "earlyedge",
+   "alternateName": [
+    "EarlyEdge",
+    "earlyedge.cc"
+   ],
+   "description": "Crypto market terminal: market state, sentiment heat, Fear & Greed, funding, liquidations and ETF flows.",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://earlyedge.cc/#organization"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://earlyedge.cc/#organization",
+   "name": "earlyedge",
+   "url": "https://earlyedge.cc/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://earlyedge.cc/static/img/earlyedge-logo-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "url": "https://earlyedge.cc/#contact"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://earlyedge.cc/#webpage",
+   "url": "https://earlyedge.cc/",
+   "name": "Crypto Market Terminal: Sentiment & Funding | earlyedge",
+   "description": "Crypto market terminal: live market state, earlyedge sentiment heat vs BTC, Fear & Greed, funding, liquidations and ETF flows, updated about every 5 min.",
+   "isPartOf": {
+    "@id": "https://earlyedge.cc/#website"
+   },
+   "about": {
+    "@id": "https://earlyedge.cc/#app"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://earlyedge.cc/static/og/earlyedge-og-1200x630.png",
+    "width": 1200,
+    "height": 630
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://earlyedge.cc/#app",
+   "name": "earlyedge",
+   "url": "https://earlyedge.cc/",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Web browser",
+   "description": "Crypto market terminal with market state, sentiment heat, funding and liquidations, a whale tracker and trader ranking, a divergence scanner and a scoreboard of simulated bots.",
+   "featureList": [
+    "Market state: BTC and ETH price, Fear & Greed, funding, 24h liquidations, ETF flows",
+    "earlyedge sentiment heat (0–100) with a 30-day chart against BTC",
+    "Whale tracker and trader ranking (logged-in)",
+    "Kompas market-context dashboard (logged-in)",
+    "Divergence scanner: price vs RSI and CVD (logged-in)",
+    "Public scoreboard of simulated bots (sample data here)"
+   ],
+   "provider": {
+    "@id": "https://earlyedge.cc/#organization"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" id="brand" href="/"><i></i>early<b>edge</b><span class="cur">_</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="/gielda" title="Stock market map: US, Poland, world indices">Giełda</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="fleet" aria-labelledby="h-fleet">
+    <div class="sec-h"><h1 id="h-fleet">Sample scoreboard</h1></div>
+    <div class="hero-grid">
+      <div class="hero-main">
+        <p class="kicker">Combined net result of selected bots</p>
+        <div class="big" id="totNet" data-v="">—</div>
+        <p class="sub" id="totSub">&nbsp;</p>
+        <p class="fine">Result after fees, slippage and estimated funding.</p>
+      </div>
+      <article class="feat" id="feat" hidden>
+        <div class="feat-h"><span class="crown">★</span> Best bot in the fleet</div>
+        <div class="feat-name" id="fName"></div>
+        <div class="feat-desc" id="fDesc"></div>
+        <div class="feat-stats">
+          <div><span class="lbl">Net result</span><b class="pos" id="fNet"></b><small id="fPct"></small></div>
+          <div><span class="lbl">Profit factor</span><b id="fPf"></b><small>gross profit / gross loss</small></div>
+          <div><span class="lbl">Max drawdown</span><b class="neg" id="fDd"></b><small id="fDdP"></small></div>
+        </div>
+        <div class="feat-foot" id="fFoot"></div>
+      </article>
+    </div>
+    <div class="bots" id="bots"></div>
+    <p class="fine center" id="fleetMethod"></p>
+  </section>
+
+
+  <section aria-labelledby="h-mkt">
+    <div class="sec-h"><h2 id="h-mkt">Market state now</h2><span class="note">a description of current data, not a forecast</span></div>
+    <div class="grid g4" id="mkt"></div>
+    <div class="grid g3" id="mkt2"></div>
+    <p class="fine" id="phase"></p>
+  </section>
+
+  <section aria-labelledby="h-sent">
+    <div class="sec-h"><h2 id="h-sent">Sentiment · market heat</h2></div>
+    <div class="grid sent">
+      <div class="card heatcard">
+        <div class="gauge" id="gauge"></div>
+        <div class="heat-word" id="heatWord">—</div>
+        <div class="heat-sub" id="heatSub"></div>
+      </div>
+      <div class="card chartcard">
+        <div class="card-h">30-day heat vs BTC price <span class="leg"><i class="l-heat"></i>heat <i class="l-btc"></i>BTC</span></div>
+        <div id="heatChart" class="chart"></div>
+      </div>
+      <div class="card">
+        <div class="card-h">Components (30-day percentile)</div>
+        <ul class="bars" id="comps"></ul>
+      </div>
+    </div>
+    <p class="fine">Our tests did not show sentiment heat predicting price direction — we show it as a description of mood, not a signal.</p>
+  </section>
+
+  <section id="moversSec" aria-labelledby="h-mov" hidden>
+    <div class="sec-h"><h2 id="h-mov">Biggest moves 24h</h2><span class="note" id="movUpd"></span></div>
+    <div class="grid g2" id="movers"></div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="h-contact">
+    <div class="sec-h"><h2 id="h-contact">Contact</h2><span class="note">questions, ideas, collaboration</span></div>
+    <div class="ct-grid ct-one">
+      <div class="card ct-mail">
+        <div class="card-h">Message form · reply by email</div>
+        <form id="cform" novalidate>
+          <div class="ct-row">
+            <input type="text" name="name" id="cname" placeholder="Name" autocomplete="name" maxlength="80" aria-label="Name">
+            <input type="email" name="email" id="cemail" placeholder="Your email" autocomplete="email" required maxlength="254" aria-label="Your email">
+          </div>
+          <textarea name="message" id="cmsg" placeholder="Message" maxlength="2000" aria-label="Message"></textarea>
+          <div class="ct-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="ct-foot">
+            <button class="btn btn-p" type="submit" id="cbtn">Send message</button>
+            <span class="ct-out" id="cmsgout" role="status">I reply to the email you leave here.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section id="seo-draft" aria-label="Proposed public text">
+    <div class="sec-h"><h2 id="h-about">What earlyedge shows</h2></div>
+    <div class="card">
+      <p class="s">earlyedge is a crypto market terminal. On this public page you can see the current market state, a crypto sentiment reading (market heat), the Fear &amp; Greed index, funding rates, and the results of selected trading bots.</p>
+      <p class="s">A crypto whale tracker, Kompas and bitcoin divergence tools are part of earlyedge. The full views are available after login.</p>
+      <p class="s">Nothing on this page is investment advice.</p>
+    </div>
+
+    <div class="sec-h"><h2 id="h-sent-text">Crypto sentiment and the Fear &amp; Greed index</h2></div>
+    <div class="card">
+      <p class="s">The sentiment section on this page is earlyedge’s own market heat: a reading on a 0–100 scale, built from several components shown as 30-day percentiles, with a 30-day chart against the BTC price.</p>
+      <p class="s">The Fear &amp; Greed index is shown in the market state section and again next to the heat gauge. It comes from the data sources listed in the footer, cached on earlyedge’s servers and refreshed about every five minutes.</p>
+      <p class="s">Our tests did not show sentiment heat predicting price direction — we show heat and the Fear &amp; Greed index as a description of mood, not a trading signal.</p>
+    </div>
+
+    <div class="sec-h"><h2 id="h-funding-text">Funding rates</h2></div>
+    <div class="card">
+      <p class="s">Funding rates are the periodic payments between long and short positions on perpetual futures.</p>
+      <p class="s">This page shows BTC funding, in basis points, in the market state section, alongside 24-hour liquidations, and again under the heat gauge. The figures come from earlyedge’s server caches and are refreshed about every five minutes.</p>
+      <p class="s">They describe current conditions, not a forecast. A fuller funding view is available after login.</p>
+    </div>
+
+    <div class="sec-h"><h2 id="h-whales-text">Crypto whale tracker</h2></div>
+    <div class="card">
+      <p class="s">earlyedge includes a crypto whale tracker: a view of large accounts and their positions, used as context for what bigger players are doing.</p>
+      <p class="s">The full crypto whale tracker is available after login.</p>
+      <p class="s">This public page does not list individual whale wallets or live whale positions.</p>
+    </div>
+
+    <div class="sec-h"><h2 id="h-kompas-text">Kompas</h2></div>
+    <div class="card">
+      <p class="s">Kompas is earlyedge’s logged-in dashboard of market context. It brings together readings such as positioning, flows, market breadth and related measures in one place.</p>
+      <p class="s">It is a description of conditions, not a forecast.</p>
+      <p class="s">The full Kompas view is available after login.</p>
+    </div>
+
+    <div class="sec-h"><h2 id="h-div-text">Bitcoin divergences</h2></div>
+    <div class="card">
+      <p class="s">earlyedge also looks for divergences — cases where price, including bitcoin, moves one way while an indicator such as RSI or a flow measure (CVD) moves another.</p>
+      <p class="s">A divergence is an observation about the data, not a buy or sell instruction.</p>
+      <p class="s">The full divergence list and charts are available after login.</p>
+    </div>
+
+    <div class="sec-h"><h2 id="h-bots-text">Bot results</h2></div>
+    <div class="card">
+      <p class="s">At the top of this page you can see the combined net result of selected bots, and the individual books we choose to show. The figures are based on current market prices.</p>
+      <p class="s">Results are shown after fees, slippage and estimated funding. Past results do not guarantee future results.</p>
+      <p class="s">This is not investment advice. Trading crypto and leveraged instruments carries a high risk of losing capital.</p>
+    </div>
+
+    <div class="sec-h"><h2 id="h-faq">Questions</h2></div>
+    <div class="grid g2">
+      <article class="card">
+        <div class="card-h">Is earlyedge investment advice?</div>
+        <p class="s">No. The figures and text on this page describe current or historical data and bot results. They are not a recommendation to buy or sell.</p>
+      </article>
+      <article class="card">
+        <div class="card-h">Why do I need to log in for the whale tracker, Kompas and divergences?</div>
+        <p class="s">Those tools are for logged-in users. This public page shows market state, crypto sentiment, the Fear &amp; Greed index, funding rates and selected bot results, and only describes the tools that stay behind login.</p>
+      </article>
+      <article class="card">
+        <div class="card-h">Does the sentiment or Fear &amp; Greed index predict the next move?</div>
+        <p class="s">Our tests did not show sentiment heat predicting price direction. We show heat and the Fear &amp; Greed index as a description of mood, not as a signal.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="fine">Not investment advice. Past results do not guarantee future results. Trading crypto and leveraged instruments carries a high risk of losing capital.</p>
+    <p class="fine">Demo build: all numbers in this repository are synthetic sample data (public/data.json).</p>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+<script src="contact.js" defer></script>
+</body>
+</html>

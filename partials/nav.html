@@ -1,0 +1,28 @@
+{#- Shared tab bar (Jinja2 partial). `nav_on` = key of the active tab. Items are sample entries. -#}
+<style>
+#ee-nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
+#ee-nav a.t,#ee-nav .more{flex:0 0 auto;display:inline-flex;align-items:center;min-height:36px;box-sizing:border-box;font:600 12.5px system-ui,-apple-system,sans-serif;line-height:1;color:#9aa7b6;padding:0 11px;border-radius:999px;border:1px solid #222c3b;background:#0f141c;text-decoration:none;white-space:nowrap}
+#ee-nav a.t:hover{color:#e8edf5;border-color:#3b4b63}
+#ee-nav a.t.on{color:#e8edf5;border-color:#3b4b63;background:#172133}
+#ee-nav .more{border:1px dashed #3b4b63;cursor:pointer;touch-action:manipulation}
+#ee-nav .more:hover,#ee-nav .more[aria-expanded="true"]{color:#e8edf5;background:#172133}
+#ee-nav .rare{display:none}#ee-nav .rare.on{display:contents}
+#ee-nav .rare a.t{border-style:dashed}
+@media(max-width:480px){ #ee-nav{gap:5px}#ee-nav a.t,#ee-nav .more{padding:0 9px;font-size:12px}}
+#ee-nav a.ee-brand{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:36px;box-sizing:border-box;font:700 14px ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;color:#e6edf5;letter-spacing:.3px;text-decoration:none;padding:0 10px 0 2px;margin-right:4px;border:0;background:transparent;white-space:nowrap}#ee-nav a.ee-brand:hover{color:#fff}#ee-nav a.ee-brand i{width:10px;height:10px;border-radius:2px;background:#22d38a;box-shadow:0 0 12px #22d38a;flex:none;display:inline-block}#ee-nav a.ee-brand b{color:#22d38a;font-weight:700}#ee-nav a.ee-brand .cur{color:#22d38a}@media(prefers-reduced-motion:no-preference){ #ee-nav a.ee-brand .cur{animation:ee-bl 1.1s steps(1) infinite}}@keyframes ee-bl{50%{opacity:0}}
+</style>
+{%- set _main = [('home','/','Market',''),('now','/now','Market now','State of the market in one strip'),('charts','/charts','Charts',''),('gielda','/gielda','Stocks','Stock market map'),('strategies','/strategies','Strategies','Simulated bots scoreboard')] %}
+{%- set _rare = [('about','/about','About',''),('status','/status','Status','')] %}
+<nav id="ee-nav" aria-label="Sections">
+  <a id="ee-logo" class="ee-brand" href="/" title="Home" aria-label="earlyedge, home"><i></i>early<b>edge</b><span class="cur">_</span></a>
+  {%- for k, href, label, tip in _main %}<a class="t{{ ' on' if k == nav_on }}" href="{{ href }}"{% if tip %} title="{{ tip }}"{% endif %}>{{ label }}</a>{% endfor -%}
+  <button type="button" class="more" id="navMore" aria-expanded="false" aria-controls="navRare">More ▾</button><span class="rare" id="navRare">
+  {%- for k, href, label, tip in _rare %}<a class="t{{ ' on' if k == nav_on }}" href="{{ href }}"{% if tip %} title="{{ tip }}"{% endif %}>{{ label }}</a>{% endfor -%}
+  </span>
+</nav>
+<script>
+(function(){var b=document.getElementById('navMore'),r=document.getElementById('navRare'),K='ee_nav_more';
+function set(o){r.classList.toggle('on',o);b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'More ▴':'More ▾';}
+try{set(localStorage.getItem(K)==='1'||!!r.querySelector('a.t.on'));}catch(e){try{set(!!r.querySelector('a.t.on'));}catch(e2){}}
+b.addEventListener('click',function(){var o=!r.classList.contains('on');set(o);try{localStorage.setItem(K,o?'1':'0');}catch(e){}});})();
+</script>
